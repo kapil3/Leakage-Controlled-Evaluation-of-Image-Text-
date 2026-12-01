@@ -1,0 +1,118 @@
+{
+  "config": {
+    "seed": 42,
+    "img_size": 224,
+    "batch_size": 16,
+    "epochs": 40,
+    "patience": 8,
+    "lr": 5e-05,
+    "weight_decay": 0.0001,
+    "embed_dim": 128,
+    "heads": 4,
+    "dropout": 0.2,
+    "max_text_len": 64,
+    "route_keep_ratio": 0.6,
+    "label_smoothing": 0.05,
+    "outer_folds": 5,
+    "inner_val_folds": 5,
+    "repeats": 3,
+    "grouping": "template",
+    "near_dup_cosine": 0.9,
+    "text_column": "text_masked_v2",
+    "aug_views": 8,
+    "text_dropout_p": 0.3,
+    "fallback_tau": 0.5,
+    "bootstrap": 5000,
+    "image_encoder": "efficientnet_b0 (torchvision, ImageNet-1k DEFAULT weights)",
+    "text_encoder": "distilbert-base-uncased",
+    "clip_model": "openai/clip-vit-base-patch32"
+  },
+  "variants": {
+    "A1_Image_Only": [
+      "image_only",
+      false
+    ],
+    "A2_Text_Only": [
+      "text_only",
+      false
+    ],
+    "A3_Concat": [
+      "concat",
+      false
+    ],
+    "A4_CrossAttn_Only": [
+      "cross_only",
+      false
+    ],
+    "A5_No_Gate": [
+      "no_gate",
+      false
+    ],
+    "A6_No_Router": [
+      "no_router",
+      false
+    ],
+    "A7_Single_ImagePath": [
+      "single_v_path",
+      false
+    ],
+    "A8_Single_TextPath": [
+      "single_t_path",
+      false
+    ],
+    "A9_Full_DPDTF": [
+      "full",
+      false
+    ],
+    "B3_Concat_MD": [
+      "concat",
+      true
+    ],
+    "B4_CrossAttn_MD": [
+      "cross_only",
+      true
+    ],
+    "B9_Full_DPDTF_MD": [
+      "full",
+      true
+    ]
+  },
+  "perturbations": {
+    "blur": "Gaussian blur, radius 2 px",
+    "motion_blur": "horizontal box motion blur, 9 px",
+    "dark": "brightness x 0.55",
+    "bright": "brightness x 1.55",
+    "occlusion": "black square over the central 30% x 30% (9% of area)",
+    "missing_text": "empty description",
+    "partial_text": "first 50% of words kept",
+    "token_drop": "each word dropped independently with p = 0.30 (seed = 42 + sample_id)",
+    "incorrect_text": "description of a random sample of a DIFFERENT class from the same held-out fold"
+  },
+  "class_names": [
+    "Brinjal_Cercospora_leaf_spot",
+    "Brinjal_Fusarium_oxysporium",
+    "Brinjal_healthy",
+    "Brinjal_Phytophthora_blight",
+    "Brinjal_Verticilium_wilt",
+    "Cabbage_Alternaria_leaf_spot",
+    "Cabbage_Caterpillar",
+    "Cabbage_Healthy",
+    "Cabbage_Verona",
+    "Chilli_Healthy",
+    "Chilli_Leaf_curl_virus",
+    "Chilli_Yellow_vein_mosaic_virus",
+    "Okra_Cercospora leaf spot",
+    "Okra_Healthy",
+    "Okra_Powdery_mildew",
+    "Okra_Yellow_mosaic_virus",
+    "Tomato_Early_blight",
+    "Tomato_Fusarium_wilt",
+    "Tomato_Healthy",
+    "Tomato_Potassium_deficiency",
+    "Tomato_Septoria_leaf_spot"
+  ],
+  "n_samples": 870,
+  "n_groups": 460,
+  "python": "3.11.7 (main, Dec  8 2023, 18:56:58) [GCC 11.4.0]",
+  "torch": "2.1.1+cu121"
+}
